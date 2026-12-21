@@ -1,5 +1,5 @@
 variant,params,predictor_kb,feature_kb,test_accuracy,accuracy_loss_pts,test_llc_hit_rate,test_gap_closed_pct,total_kb,pct_of_llc
-hawkeye (PC-counter rule),0,0.0000,42.3613,,,0.6343,45.2144,42.3613,16.5474
+hawkeye (PC-counter rule),0,0.0000,31.0000,,,0.6343,45.2144,31.0000,12.1094
 mlp_fp32,6865,26.8164,42.3613,0.8059,0.0000,0.6225,38.9608,69.1777,27.0226
 mlp_int8,6865,6.9492,42.3613,0.8059,-0.0041,0.6228,39.1067,49.3105,19.2619
 lstm_fp32,7601,29.6914,42.3613,0.8068,0.0000,0.6137,34.3288,72.0527,28.1456

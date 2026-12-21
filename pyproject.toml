@@ -21,6 +21,7 @@ dependencies = [
 [project.optional-dependencies]
 dashboard = ["streamlit>=1.32"]
 dev = ["pytest>=8.0", "ruff>=0.5"]
+llm = ["anthropic"]  # optional DSE explanation (BELADYNET_LLM_EXPLAIN=1)
 
 [project.scripts]
 beladynet = "beladynet.cli:main"

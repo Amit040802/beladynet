@@ -97,6 +97,17 @@ def feature_hardware(llc: Llc | None = None) -> pd.DataFrame:
     return df
 
 
+def feature_kb(policy: str, llc: Llc | None = None) -> float:
+    """Feature-tracking storage a policy needs: the Hawkeye rule reads only the OPTgen-trained
+    PC counter; learned predictors need every structure; LRU/SRRIP/Random need none."""
+    if policy not in ("hawkeye", "learned"):
+        return 0.0
+    hw = feature_hardware(llc)
+    if policy == "hawkeye":
+        hw = hw[hw["structure"].str.startswith(("PC counter", "OPTgen"))]
+    return float(hw["bytes"].sum() / 1024)
+
+
 def replacement_state_kb(policy: str, llc: Llc | None = None) -> float:
     """Per-line replacement metadata: LRU log2(A) bits, SRRIP 2 bits, RRIP-3 for predictors."""
     llc = llc or default_llc()
@@ -160,7 +171,7 @@ def build_table() -> pd.DataFrame:
             "variant": "hawkeye (PC-counter rule)",
             "params": 0,
             "predictor_kb": 0.0,
-            "feature_kb": feat_kb,
+            "feature_kb": feature_kb("hawkeye", llc),
             "test_accuracy": float("nan"),
             "accuracy_loss_pts": float("nan"),
             "test_llc_hit_rate": test.loc["hawkeye", "llc_hit_rate"],

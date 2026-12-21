@@ -1,0 +1,83 @@
+{
+  "design_space": 1728,
+  "workloads": [
+    "bfs",
+    "bst",
+    "linked_list",
+    "mixed_phases"
+  ],
+  "area_budget_kb": 429.525,
+  "surrogate": {
+    "train_configs": 300,
+    "test_configs": 1428,
+    "ensemble_members": 5,
+    "mape_pct": 1.232356418412392,
+    "median_ape_pct": 0.8691716227314134,
+    "p90_ape_pct": 2.6515276798385923,
+    "r2": 0.9906513404938222,
+    "spearman": 0.9948331465769058,
+    "fit_seconds": 4.104571677999957,
+    "simulator_cpu_seconds_per_config": 0.9820493266689815,
+    "surrogate_seconds_per_config": 2.761086134545703e-06,
+    "speedup": 355675.0057095062
+  },
+  "default_config": {
+    "config": "L1-16K-4_L2-64K-8_LLC-256K-16_lru_nine",
+    "amat": 55.984301587500006,
+    "area_kb": 429.525
+  },
+  "agent": {
+    "rounds": 5,
+    "per_round": 8,
+    "simulator_calls": 340,
+    "best_config": "L1-16K-8_LLC-256K-8_hawkeye_nine",
+    "best_amat": 45.722185512500005,
+    "best_area_kb": 366.159375,
+    "amat_reduction_vs_default_pct": 18.33034580052937,
+    "hypervolume_ratio": 0.9797983220558457,
+    "regret_pct": 0.0
+  },
+  "initial_dataset": {
+    "configs": 300,
+    "within_budget": 77,
+    "best_config": "L1-16K-8_LLC-256K-8_learned_nine",
+    "best_amat": 46.45916153
+  },
+  "random_search": {
+    "best_config": "L1-16K-8_LLC-256K-8_learned_nine",
+    "best_amat": 46.45916153,
+    "best_area_kb": 377.83857421875,
+    "simulator_calls": 340,
+    "amat_reduction_vs_default_pct": 17.013948173690796,
+    "hypervolume_ratio": 0.9755810939419649,
+    "regret_pct": 1.6118564964452853
+  },
+  "surrogate_only": {
+    "config": "L1-16K-4_LLC-256K-8_hawkeye_incl",
+    "predicted_amat": 45.832130432128906,
+    "simulated_amat": 45.79507543,
+    "simulator_calls": 300,
+    "regret_pct": 0.15941914561381498
+  },
+  "optimum": {
+    "config": "L1-16K-8_LLC-256K-8_hawkeye_nine",
+    "amat": 45.722185512500005,
+    "area_kb": 366.159375,
+    "simulator_calls": 1728
+  },
+  "efficiency": {
+    "seeds": 5,
+    "initial": 40,
+    "rounds": 8,
+    "per_round": 10,
+    "simulations": 120,
+    "mean_final_regret_pct": {
+      "agent": 0.0,
+      "random_search": 0.6794530817321975
+    },
+    "found_optimum": {
+      "agent": 5,
+      "random_search": 0
+    }
+  }
+}
