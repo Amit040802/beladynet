@@ -5,6 +5,7 @@
 //   beladynet_tracegen --out tests/tmp --small           # tiny sizes for tests / CI
 //   beladynet_tracegen --list
 #include <cstdio>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -70,6 +71,7 @@ int main(int argc, char** argv) {
     if (out_dir.empty()) return usage();
 
     try {
+        std::filesystem::create_directories(out_dir);
         for (const WorkloadSpec& spec : workload_specs()) {
             if (which != "all" && which != spec.name) continue;
             GeneratedTrace g = generate_workload(spec.name, small);
