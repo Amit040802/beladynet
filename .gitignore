@@ -1,0 +1,40 @@
+# --- Personal study notes (never committed) ---
+STUDY_GUIDE_HE.md
+
+# --- Generated data (re-created by `make traces` / `make dataset`) ---
+data/
+build/
+*.trc
+*.bin
+!models/*.bin
+
+# --- Model checkpoints (exported weights in models/ ARE committed) ---
+checkpoints/
+runs/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# --- C++ / IDE ---
+*.o
+*.obj
+*.exe
+*.a
+*.so
+*.dll
+compile_commands.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Streamlit ---
+.streamlit/secrets.toml

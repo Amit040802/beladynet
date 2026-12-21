@@ -1,0 +1,11 @@
+.venv/
+venv/
+data/
+build/
+checkpoints/
+runs/
+.git/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+STUDY_GUIDE_HE.md
