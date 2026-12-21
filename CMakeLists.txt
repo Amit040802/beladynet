@@ -13,11 +13,14 @@ option(BELADYNET_BUILD_TESTS "Build the C++ unit tests (fetches GoogleTest)" ON)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
-if(MSVC)
-  add_compile_options(/W4 /permissive-)
-else()
-  add_compile_options(-Wall -Wextra -Wpedantic)
-endif()
+function(beladynet_warnings target)
+  if(MSVC)
+    target_compile_options(${target} PRIVATE /W4 /permissive-)
+  else()
+    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
+endfunction()
+
 if(MINGW)
   # Self-contained executables on Windows (no libstdc++/winpthread DLLs needed).
   add_link_options(-static)
@@ -25,13 +28,49 @@ endif()
 
 find_package(Threads REQUIRED)
 
-# ---- Workload trace generator (M1) -----------------------------------------------------
+# ---- Workload trace generator ----------------------------------------------------------
 add_library(beladynet_trace STATIC cpp/src/trace.cpp)
 target_include_directories(beladynet_trace PUBLIC cpp/include)
+beladynet_warnings(beladynet_trace)
 
 add_library(beladynet_workloads STATIC cpp/workloads/workloads.cpp)
 target_include_directories(beladynet_workloads PUBLIC cpp/workloads)
 target_link_libraries(beladynet_workloads PUBLIC beladynet_trace)
+beladynet_warnings(beladynet_workloads)
 
 add_executable(beladynet_tracegen cpp/apps/tracegen.cpp)
 target_link_libraries(beladynet_tracegen PRIVATE beladynet_workloads)
+beladynet_warnings(beladynet_tracegen)
+
+# ---- Cache hierarchy simulator ---------------------------------------------------------
+add_library(beladynet_core STATIC
+  cpp/src/cache.cpp
+  cpp/src/policies.cpp
+  cpp/src/policy_factory.cpp
+  cpp/src/simulator.cpp)
+target_link_libraries(beladynet_core PUBLIC beladynet_trace)
+beladynet_warnings(beladynet_core)
+
+add_executable(beladynet_sim cpp/apps/sim.cpp)
+target_link_libraries(beladynet_sim PRIVATE beladynet_core Threads::Threads)
+beladynet_warnings(beladynet_sim)
+
+# ---- Unit tests (GoogleTest) -----------------------------------------------------------
+if(BELADYNET_BUILD_TESTS)
+  include(FetchContent)
+  FetchContent_Declare(googletest
+    URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.tar.gz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+  set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+  set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
+  FetchContent_MakeAvailable(googletest)
+
+  enable_testing()
+  add_executable(beladynet_tests
+    cpp/tests/test_cache.cpp
+    cpp/tests/test_policies.cpp)
+  target_link_libraries(beladynet_tests PRIVATE beladynet_core GTest::gtest_main)
+  beladynet_warnings(beladynet_tests)
+  include(GoogleTest)
+  gtest_discover_tests(beladynet_tests)
+endif()

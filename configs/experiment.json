@@ -1,0 +1,27 @@
+{
+  "seed": 1234,
+  "hierarchy": {
+    "levels": "L1:16K:4:4,L2:64K:8:12,L3:256K:16:40",
+    "line_size": 64,
+    "memory_latency": 200,
+    "inclusive": false
+  },
+  "workloads": [
+    "matmul_naive",
+    "matmul_tiled",
+    "stream",
+    "linked_list",
+    "bfs",
+    "hash_lookup",
+    "bst",
+    "stencil",
+    "spmv",
+    "mixed_phases"
+  ],
+  "split": {
+    "train": ["matmul_naive", "matmul_tiled", "stream", "hash_lookup", "stencil"],
+    "val": ["spmv"],
+    "test": ["bfs", "bst", "linked_list", "mixed_phases"]
+  },
+  "baseline_policies": ["lru", "random", "srrip", "belady"]
+}
