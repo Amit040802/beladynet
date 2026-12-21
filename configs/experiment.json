@@ -19,8 +19,8 @@
     "mixed_phases"
   ],
   "split": {
-    "train": ["matmul_naive", "matmul_tiled", "stream", "hash_lookup", "stencil"],
-    "val": ["spmv"],
+    "train": ["matmul_naive", "matmul_tiled", "stream", "hash_lookup"],
+    "val": ["spmv", "stencil"],
     "test": ["bfs", "bst", "linked_list", "mixed_phases"]
   },
   "baseline_policies": ["lru", "random", "srrip", "belady"]

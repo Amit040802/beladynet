@@ -1,0 +1,11 @@
+workload,split,llc_accesses,friendly_frac,belady_hit_rate,unique_pcs
+matmul_naive,train,1584496,0.3153,0.3153,3
+matmul_tiled,train,545312,0.9751,0.9751,4
+stream,train,184320,0.2,0.2,3
+linked_list,test,294912,0.4167,0.4167,1
+bfs,test,861127,0.7699,0.7699,9
+hash_lookup,train,470218,0.5819,0.5819,2
+bst,test,420229,0.7112,0.7112,2
+stencil,val,65280,0.1853,0.1853,5
+spmv,val,372936,0.542,0.542,6
+mixed_phases,test,731559,0.8458,0.8458,9

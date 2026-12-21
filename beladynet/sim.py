@@ -40,7 +40,8 @@ class Job:
             inclusive=h.inclusive,
         )
         base.update(kw)
-        return cls(trace=config.trace_path(workload), llc_policy=llc_policy, **base)
+        base.setdefault("trace", config.trace_path(workload))
+        return cls(llc_policy=llc_policy, **base)
 
     def args(self) -> list[str]:
         a = ["--trace", str(self.trace), "--levels", self.levels, "--llc-policy", self.llc_policy]

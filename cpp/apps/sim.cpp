@@ -5,6 +5,7 @@
 //                       [--inclusive] [--line 64] [--mem-latency 200] [--max-records N] [--out F]
 //   beladynet_sim batch --jobs JOBS.txt --out RESULTS.jsonl [--threads N]
 //         (one job per line, same flags as `run`, plus --tag NAME)
+//   beladynet_sim dump  --trace T --out DATASET.bin [hierarchy flags]   (oracle-labelled features)
 #include <algorithm>
 #include <atomic>
 #include <fstream>
@@ -18,6 +19,7 @@
 #include <vector>
 
 #include "beladynet/simulator.hpp"
+#include "sim_commands.hpp"
 
 using namespace beladynet;
 
@@ -107,7 +109,7 @@ int cmd_batch(const std::vector<std::string>& args) {
 }
 
 int usage() {
-    std::cerr << "usage: beladynet_sim {run|batch} [options]  (see source header)\n";
+    std::cerr << "usage: beladynet_sim {run|batch|dump} [options]  (see source header)\n";
     return 2;
 }
 
@@ -120,6 +122,7 @@ int main(int argc, char** argv) {
     try {
         if (cmd == "run") return cmd_run(args);
         if (cmd == "batch") return cmd_batch(args);
+        if (cmd == "dump") return cmd_dump(args);
         return usage();
     } catch (const std::exception& e) {
         std::cerr << "error: " << e.what() << "\n";
