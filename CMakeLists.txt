@@ -26,6 +26,13 @@ if(MINGW)
   add_link_options(-static)
 endif()
 
+if(NOT MSVC)
+  # Strict IEEE float: never fuse a*b+c into an FMA. Compilers that target CPUs with FMA
+  # (e.g. GCC 15 on Ubuntu 26.04) would otherwise round once instead of twice, and the
+  # int8 inference engine would no longer match the NumPy reference bit for bit.
+  add_compile_options(-ffp-contract=off)
+endif()
+
 find_package(Threads REQUIRED)
 
 # ---- Workload trace generator ----------------------------------------------------------
