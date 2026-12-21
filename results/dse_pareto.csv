@@ -6,7 +6,7 @@ agent,L1-16K-4_LLC-256K-8_srrip_nine,334.65,48.6
 agent,L1-16K-4_LLC-256K-8_hawkeye_nine,365.23,45.746
 agent,L1-16K-8_LLC-256K-8_hawkeye_nine,366.16,45.722
 agent,L1-16K-8_LLC-128K-8_hawkeye_nine,194.32,55.338
-random_search,L1-16K-8_LLC-256K-8_learned_nine,377.84,46.459
+random_search,L1-16K-8_LLC-256K-8_learned_nine,377.73,46.459
 random_search,L1-16K-4_LLC-128K-16_srrip_incl,184.27,60.944
 random_search,L1-16K-4_LLC-256K-8_srrip_incl,334.65,48.612
 random_search,L1-16K-4_LLC-128K-8_hawkeye_nine,193.39,55.361

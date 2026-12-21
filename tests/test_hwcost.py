@@ -27,6 +27,6 @@ def test_field_cardinalities_match_cpp_header() -> None:
 
 
 def test_perceptron_storage_scales_with_bits() -> None:
-    kb = {b: hwcost.predictor_storage(f"perceptron_{b}bit", 433)["predictor_kb"] for b in (8, 6, 4)}
+    kb = {b: hwcost.predictor_storage(f"perceptron_{b}bit", 289)["predictor_kb"] for b in (8, 6, 4)}
     assert kb[8] > kb[6] > kb[4] > 0
     assert kb[8] < 1.0  # a few hundred bytes: fits next to the LLC tag array

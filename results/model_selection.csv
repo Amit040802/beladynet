@@ -2,6 +2,6 @@ policy,val_mean_gap_closed_pct,variant,predictor_kb,deployable
 learned:lstm_fp32,92.3689,lstm_fp32,29.6914,False
 learned:mlp_fp32,88.3214,mlp_fp32,26.8164,False
 learned:mlp_int8,88.3025,mlp_int8,6.9492,True
-learned:perceptron_4bit,70.6202,perceptron_4bit,0.2119,True
-learned:perceptron_6bit,91.7342,perceptron_6bit,0.3179,True
-learned:perceptron_8bit,91.7236,perceptron_8bit,0.4238,True
+learned:perceptron_4bit,70.6202,perceptron_4bit,0.1416,True
+learned:perceptron_6bit,91.7342,perceptron_6bit,0.2124,True
+learned:perceptron_8bit,91.7236,perceptron_8bit,0.2832,True

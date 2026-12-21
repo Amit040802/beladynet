@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install ruff
+      - run: ruff check .
+      - run: ruff format --check .
+
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Build C++ (simulator, tools, tests)
+        run: make build
+      - name: C++ tests (GoogleTest)
+        run: make test-cpp
+      - name: Install Python package (CPU PyTorch)
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -e ".[dev,dashboard]"
+      - name: Python tests (pytest)
+        run: make test-py
+      - name: CLI smoke test on small traces
+        run: |
+          build/bin/beladynet_tracegen --out /tmp/small --small --workload all
+          build/bin/beladynet_sim run --trace /tmp/small/bfs.trc --levels L1:16K:4:4,L2:64K:8:12 --llc-policy belady

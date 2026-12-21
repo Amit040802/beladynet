@@ -12,24 +12,24 @@
   },
   "models": {
     "logistic_regression": {
-      "train_seconds": 5.505988915000216
+      "train_seconds": 5.62249042699932
     },
     "mlp": {
       "best_epoch": 1,
       "best_val_loss": 0.2672433853149414,
-      "train_seconds": 9.015985287000149,
+      "train_seconds": 9.256100563000473,
       "params": 6865
     },
     "lstm": {
       "best_epoch": 8,
       "best_val_loss": 0.2722455859184265,
-      "train_seconds": 80.8025335780003,
+      "train_seconds": 69.76701876100014,
       "params": 7601
     },
     "perceptron": {
       "best_epoch": 14,
       "best_val_loss": 0.24989373981952667,
-      "train_seconds": 26.913279932000023,
+      "train_seconds": 26.896958377000374,
       "params": 289
     }
   }

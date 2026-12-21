@@ -7,8 +7,8 @@
     "linked_list",
     "mixed_phases"
   ],
-  "predictor_kb": 0.31787109375,
-  "predictor_params": 433,
+  "predictor_kb": 0.21240234375,
+  "predictor_params": 289,
   "test_gap_closed_pct": {
     "srrip": 24.419798773612307,
     "hawkeye": 45.21441199947852,

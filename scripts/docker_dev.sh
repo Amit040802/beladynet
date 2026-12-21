@@ -18,7 +18,9 @@ if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
   docker build --target base -t "$IMAGE" "$HOST_ROOT"
 fi
 
-args=(--rm -v "$HOST_ROOT:/work" -v beladynet-build:/work/build -v beladynet-data:/work/data -w /work)
+# BELADYNET_VOLUMES=name gives fresh build/data volumes (e.g. to time `make all` from scratch).
+VOL="${BELADYNET_VOLUMES:-beladynet}"
+args=(--rm -v "$HOST_ROOT:/work" -v "$VOL-build:/work/build" -v "$VOL-data:/work/data" -w /work)
 if [ -t 0 ] && [ -t 1 ]; then args+=(-it); elif [ ! -t 0 ]; then args+=(-i); fi
 [ -n "${BELADYNET_PORT:-}" ] && args+=(-p "${BELADYNET_PORT}:8501")
 [ -n "${ANTHROPIC_API_KEY:-}" ] && args+=(-e ANTHROPIC_API_KEY -e BELADYNET_LLM_EXPLAIN)

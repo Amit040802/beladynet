@@ -2,8 +2,8 @@ variant,kind,params,val_accuracy,test_accuracy,simulated,parity_rows,parity_max_
 mlp_fp32,mlp,6865,0.93809,0.805899,True,372936,1.90735e-06,1,219680,26.8164
 mlp_int8,mlp_int8,6865,0.937677,0.80594,True,372936,0,1,56928,6.94922
 lstm_fp32,lstm,7601,0.932969,0.806781,True,372936,5.72205e-06,1,243232,29.6914
-perceptron_8bit,perceptron,433,0.941538,0.814447,True,372936,0,1,3472,0.423828
-perceptron_6bit,perceptron,433,0.941554,0.814419,True,372936,0,1,2604,0.317871
-perceptron_4bit,perceptron,433,0.926949,0.809243,True,372936,0,1,1736,0.211914
+perceptron_8bit,perceptron,289,0.941538,0.814447,True,372936,0,1,2320,0.283203
+perceptron_6bit,perceptron,289,0.941554,0.814419,True,372936,0,1,1740,0.212402
+perceptron_4bit,perceptron,289,0.926949,0.809243,True,372936,0,1,1160,0.141602
 mlp_torch_dynamic_int8,mlp,6865,0.937823,0.805875,False,,,,55432,6.7666
 lstm_torch_dynamic_int8,lstm,7601,0.932529,0.806514,False,,,,61320,7.48535

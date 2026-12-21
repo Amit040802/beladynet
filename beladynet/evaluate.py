@@ -93,7 +93,9 @@ def build_variants(seed: int = 1234) -> tuple[list[Variant], pd.DataFrame]:
                 name,
                 "perceptron",
                 export_perceptron(q, paths.MODELS / f"{name}.txt"),
-                q.table_q.size + 1,
+                # Weights that exist (history x feature values) + bias. The exported table is
+                # padded to (k, F, max_card) for easy indexing; hardware stores only these.
+                perc.history * sum(perc.cards) + 1,
                 q.logits,
             )
         )

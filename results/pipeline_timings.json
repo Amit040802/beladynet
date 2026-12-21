@@ -1,0 +1,13 @@
+{
+  "steps_seconds": {
+    "trace": 2.7,
+    "simulate": 0.5,
+    "dataset": 1.5,
+    "train": 148.8,
+    "eval": 146.5,
+    "explore": 192.8,
+    "figures": 1.2
+  },
+  "total_seconds": 493.9,
+  "cpu_count": 16
+}

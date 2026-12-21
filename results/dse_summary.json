@@ -16,10 +16,10 @@
     "p90_ape_pct": 2.6515276798385923,
     "r2": 0.9906513404938222,
     "spearman": 0.9948331465769058,
-    "fit_seconds": 4.104571677999957,
-    "simulator_cpu_seconds_per_config": 0.9820493266689815,
-    "surrogate_seconds_per_config": 2.761086134545703e-06,
-    "speedup": 355675.0057095062
+    "fit_seconds": 3.212779615000727,
+    "simulator_cpu_seconds_per_config": 0.8738373493859954,
+    "surrogate_seconds_per_config": 2.3810420168533722e-06,
+    "speedup": 366997.8703445146
   },
   "default_config": {
     "config": "L1-16K-4_L2-64K-8_LLC-256K-16_lru_nine",
@@ -46,10 +46,10 @@
   "random_search": {
     "best_config": "L1-16K-8_LLC-256K-8_learned_nine",
     "best_amat": 46.45916153,
-    "best_area_kb": 377.83857421875,
+    "best_area_kb": 377.73310546875,
     "simulator_calls": 340,
     "amat_reduction_vs_default_pct": 17.013948173690796,
-    "hypervolume_ratio": 0.9755810939419649,
+    "hypervolume_ratio": 0.975630087854336,
     "regret_pct": 1.6118564964452853
   },
   "surrogate_only": {
