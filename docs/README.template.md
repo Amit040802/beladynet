@@ -280,8 +280,6 @@ These papers are the inspiration; the implementation here is my own simplified v
 
 ---
 
-Developed with AI-assisted tooling (Claude Code); designed, reviewed and understood by the author.
-
 **Author:** Amit Lev Ben Natan · [amitlevbennatan.com](https://amitlevbennatan.com) · [github.com/Amit040802](https://github.com/Amit040802)
 
 License: [MIT](LICENSE)
