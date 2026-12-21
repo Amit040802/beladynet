@@ -1,0 +1,5 @@
+split,model,test_accuracy
+by_workload (held-out programs),MLP (behavioural features),0.80590
+by_workload (held-out programs),MLP + raw PC embedding,0.48033
+random rows (programs seen in training),MLP (behavioural features),0.81465
+random rows (programs seen in training),MLP + raw PC embedding,0.82228
