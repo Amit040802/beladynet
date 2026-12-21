@@ -1,0 +1,5 @@
+policy,replacement_state_kb
+lru,2.000
+srrip,1.000
+hawkeye,1.500
+learned,1.500

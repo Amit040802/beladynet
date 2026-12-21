@@ -1,0 +1,8 @@
+structure,entries,bits_per_entry,bytes
+PC counter table (3-bit OPTgen counter + 5-bit confidence),2048,8,2048.0
+"OPTgen history (64 sampled sets x 128: 12b tag, 11b PC idx, 1b state)",8192,24,24576.0
+OPTgen occupancy vectors (64 x 128 x 5b),8192,5,5120.0
+Reuse history (256 sets x 32 partial tags),8192,10,10240.0
+"Stride table (per-PC last line, 16b + valid)",256,17,544.0
+Page table (16b tag + 9b timestamp + valid),256,26,832.0
+Feature history window registers,8,18,18.0

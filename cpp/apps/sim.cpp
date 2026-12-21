@@ -6,6 +6,7 @@
 //   beladynet_sim batch --jobs JOBS.txt --out RESULTS.jsonl [--threads N]
 //         (one job per line, same flags as `run`, plus --tag NAME)
 //   beladynet_sim dump  --trace T --out DATASET.bin [hierarchy flags]   (oracle-labelled features)
+//   beladynet_sim predict --model M --dataset D --out PREDS.bin         (C++ inference, parity tests)
 #include <algorithm>
 #include <atomic>
 #include <fstream>
@@ -109,7 +110,7 @@ int cmd_batch(const std::vector<std::string>& args) {
 }
 
 int usage() {
-    std::cerr << "usage: beladynet_sim {run|batch|dump} [options]  (see source header)\n";
+    std::cerr << "usage: beladynet_sim {run|batch|dump|predict} [options]  (see source header)\n";
     return 2;
 }
 
@@ -123,6 +124,7 @@ int main(int argc, char** argv) {
         if (cmd == "run") return cmd_run(args);
         if (cmd == "batch") return cmd_batch(args);
         if (cmd == "dump") return cmd_dump(args);
+        if (cmd == "predict") return cmd_predict(args);
         return usage();
     } catch (const std::exception& e) {
         std::cerr << "error: " << e.what() << "\n";

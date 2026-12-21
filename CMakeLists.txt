@@ -49,7 +49,9 @@ add_library(beladynet_core STATIC
   cpp/src/policy_factory.cpp
   cpp/src/simulator.cpp
   cpp/src/features.cpp
-  cpp/src/dataset.cpp)
+  cpp/src/dataset.cpp
+  cpp/src/model.cpp
+  cpp/src/predictive_policy.cpp)
 target_link_libraries(beladynet_core PUBLIC beladynet_trace)
 beladynet_warnings(beladynet_core)
 
@@ -71,7 +73,8 @@ if(BELADYNET_BUILD_TESTS)
   add_executable(beladynet_tests
     cpp/tests/test_cache.cpp
     cpp/tests/test_policies.cpp
-    cpp/tests/test_features.cpp)
+    cpp/tests/test_features.cpp
+    cpp/tests/test_model.cpp)
   target_link_libraries(beladynet_tests PRIVATE beladynet_core GTest::gtest_main)
   beladynet_warnings(beladynet_tests)
   include(GoogleTest)

@@ -5,6 +5,7 @@
 #include <stdexcept>
 
 #include "beladynet/dataset.hpp"
+#include "beladynet/model.hpp"
 #include "beladynet/simulator.hpp"
 
 namespace beladynet {
@@ -33,6 +34,32 @@ int cmd_dump(const std::vector<std::string>& args) {
     const double n = ls.stream.empty() ? 1.0 : static_cast<double>(ls.stream.size());
     std::printf("%-14s %8zu LLC accesses  friendly=%.3f  belady_hit_rate=%.3f  -> %s\n",
                 ds.workload.c_str(), ls.stream.size(), friendly / n, opt_hits / n, out_path.c_str());
+    return 0;
+}
+
+int cmd_predict(const std::vector<std::string>& args) {
+    std::string model_path, dataset_path, out_path;
+    for (size_t i = 0; i < args.size(); ++i) {
+        if (args[i] == "--model" && i + 1 < args.size()) model_path = args[++i];
+        else if (args[i] == "--dataset" && i + 1 < args.size()) dataset_path = args[++i];
+        else if (args[i] == "--out" && i + 1 < args.size()) out_path = args[++i];
+        else throw std::invalid_argument("predict: unknown argument " + args[i]);
+    }
+    if (model_path.empty() || dataset_path.empty() || out_path.empty())
+        throw std::invalid_argument("predict needs --model, --dataset and --out");
+    auto predictor = load_predictor(model_path);
+    const Dataset ds = read_dataset(dataset_path);
+    FeatureWindow window(predictor->history());
+    std::vector<float> logits;
+    logits.reserve(ds.rows.size());
+    for (const DatasetRow& r : ds.rows) {
+        window.push(r.features);
+        logits.push_back(predictor->logit(window));
+    }
+    std::ofstream out(out_path, std::ios::binary);
+    out.write(reinterpret_cast<const char*>(logits.data()), static_cast<std::streamsize>(logits.size() * sizeof(float)));
+    std::printf("%s: %zu predictions with %s model -> %s\n", ds.workload.c_str(), logits.size(),
+                predictor->kind().c_str(), out_path.c_str());
     return 0;
 }
 

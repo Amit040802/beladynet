@@ -1,0 +1,5 @@
+variant,train_set,train_workloads,n_train_workloads,epochs,test_accuracy,test_llc_hit_rate,test_gap_closed_pct,gap_closed_pct_bfs,gap_closed_pct_bst,gap_closed_pct_linked_list,gap_closed_pct_mixed_phases
+perceptron_6bit,train,matmul_naive matmul_tiled stream hash_lookup,4,14,0.8145,0.6300,42.9375,69.5984,6.7138,45.7031,-1.4840
+mlp_int8,train,matmul_naive matmul_tiled stream hash_lookup,4,1,0.8059,0.6228,39.1067,59.8464,2.3438,50.1921,-2.7500
+perceptron_6bit,train+val,matmul_naive matmul_tiled stream hash_lookup spmv stencil,6,14,0.8246,0.6641,60.9395,73.8454,17.5746,95.1400,-1.5955
+mlp_int8,train+val,matmul_naive matmul_tiled stream hash_lookup spmv stencil,6,1,0.8174,0.6488,52.8326,71.7911,17.7092,68.6784,0.1038

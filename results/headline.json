@@ -1,0 +1,33 @@
+{
+  "chosen_variant": "perceptron_6bit",
+  "selection_rule": "deployable variants only (integer arithmetic, <= 8.0 KB of weights); highest mean per-workload gap closed on the validation workloads; ties (0.5 pt) -> smaller predictor",
+  "test_workloads": [
+    "bfs",
+    "bst",
+    "linked_list",
+    "mixed_phases"
+  ],
+  "predictor_kb": 0.31787109375,
+  "predictor_params": 433,
+  "test_gap_closed_pct": {
+    "srrip": 24.419798773612307,
+    "hawkeye": 45.21441199947852,
+    "learned:perceptron_6bit": 42.92402663196247,
+    "random": -23.58589173846516
+  },
+  "test_llc_hit_rate": {
+    "lru": 0.5486880082432521,
+    "srrip": 0.5949514413342074,
+    "hawkeye": 0.6343469419501548,
+    "learned:perceptron_6bit": 0.6300077952116862,
+    "belady": 0.738138517315206
+  },
+  "test_mean_amat": {
+    "lru": 55.9843015875,
+    "srrip": 53.6444850925,
+    "hawkeye": 48.6389134425,
+    "learned:perceptron_6bit": 49.545672602500005,
+    "belady": 41.3609481625
+  },
+  "test_accuracy": 0.8144193650563929
+}
